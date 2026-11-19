@@ -1,0 +1,24 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class TrKelime {
+    + {static} ALFABE : str = "abcçdefgğhıijklmnoöprsştuüvyz"
+    + metin : str
+    __
+    + __init__(metin: object) : None
+    + __str__() : str
+    + __repr__() : str
+    + __len__() : int
+    + __getitem__(index: int) : str
+    + __contains__(item: object) : bool
+    + __eq__(other: object) : bool
+    + __lt__(other: object) : bool
+    + buyuk() : str
+}
+
+note right of TrKelime
+  Türkçe kurala göre küçültme:
+  I -> ı, İ -> i
+  __lt__: ALFABE.find ile karşılaştırma
+end note
+@enduml
